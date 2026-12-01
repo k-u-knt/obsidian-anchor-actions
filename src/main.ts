@@ -1,5 +1,5 @@
 import { App, Menu, Plugin, PluginSettingTab, Setting } from 'obsidian';
-import { ActionsSettings, FALLBACK_ICON, addItem, mergeSettings, moveItem, removeItem, resolveStrip, setItemIcon } from './strip';
+import { ActionsSettings, CursorStripMode, FALLBACK_ICON, addItem, mergeSettings, moveItem, removeItem, resolveStrip, setItemIcon } from './strip';
 import { allCommands, isRunnable, run } from './commands';
 import { selectionBarExtension, CanvasMenuPatcher, ReadingSelectionBar, getCanvas } from './ui';
 import { CommandPickerModal, IconPickerModal } from './picker';
@@ -124,6 +124,12 @@ class AnchorSettingTab extends PluginSettingTab {
 		new Setting(containerEl).setName('Show icons when text is selected')
 			.setDesc('A small vertical strip in the left margin, next to the first selected line.')
 			.addToggle(t => t.setValue(s.showSelectionBar).onChange(async v => { s.showSelectionBar = v; await save(); }));
+		new Setting(containerEl).setName('Show icons when nothing is selected')
+			.setDesc('The same strip beside the cursor, after it has rested for a moment.')
+			.addDropdown(d => d
+				.addOptions({ 'off': 'Never', 'empty-line': 'On an empty line', 'any-line': 'On any line' })
+				.setValue(s.cursorStrip)
+				.onChange(async v => { s.cursorStrip = v as CursorStripMode; await save(); }));
 		new Setting(containerEl).setName('Distance from text (px)')
 			.setDesc('Increase if the icons overlap fold arrows.')
 			.addSlider(sl => sl.setLimits(8, 80, 2).setValue(s.barGap).setDynamicTooltip()

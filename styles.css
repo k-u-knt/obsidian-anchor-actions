@@ -21,6 +21,33 @@
 	justify-content: center;
 }
 .anchor-actions-bar .anchor-actions-btn svg { width: 16px; height: 16px; }
+/* No room in the margin (a phone, a narrow pane): a row on the blank line at the cursor */
+.anchor-actions-bar.anchor-actions-inline { flex-direction: row; padding: 0 3px; }
+/* no taller than a line of text, so it does not cover the lines above and below */
+.anchor-actions-bar.anchor-actions-inline .anchor-actions-btn { height: 24px; }
+/* Touch: wider targets in that row */
+.is-mobile .anchor-actions-bar.anchor-actions-inline { gap: 4px; }
+.is-mobile .anchor-actions-bar.anchor-actions-inline .anchor-actions-btn { width: 36px; }
+/* A selection where the margin has no room (a phone, a narrow pane): a row under the selection */
+.anchor-actions-bar.anchor-actions-row { flex-direction: row; }
+/* Touch: buttons a finger can hit, beside or under a selection (the row on a blank line stays one line high) */
+.is-mobile .anchor-actions-bar:not(.anchor-actions-inline) .anchor-actions-btn {
+	width: var(--touch-size-m, 44px);
+	height: var(--touch-size-m, 44px);
+}
+.is-mobile .anchor-actions-bar:not(.anchor-actions-inline) .anchor-actions-btn svg { width: 20px; height: 20px; }
+/* Measures the screen's safe areas (see safeAreas) */
+.anchor-actions-safe-areas {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	padding-top: var(--safe-area-inset-top, 0px);
+	padding-bottom: var(--safe-area-inset-bottom, 0px);
+	visibility: hidden;
+	pointer-events: none;
+}
 @keyframes anchor-actions-in {
 	from { opacity: 0; transform: translateX(4px); }
 	to { opacity: 1; transform: none; }
